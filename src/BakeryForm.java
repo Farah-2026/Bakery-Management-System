@@ -71,21 +71,9 @@ public class BakeryForm extends JFrame {
         add(topPanel, BorderLayout.NORTH);
         add(tableScrollPane, BorderLayout.CENTER);
         add(rightPanel, BorderLayout.EAST);
-
-        // ---- EVENT HANDLING (Listeners) ----
-        addButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                addItemToCart();
-            }
-        });
-
-        generateReceiptButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                printReceipt();
-            }
-        });
+// ---- REFACTORED EVENT HANDLING ) ----
+        addButton.addActionListener(e -> addItemToCart());
+        generateReceiptButton.addActionListener(e -> printReceipt());
     }
 
     private void loadBakeryItems() {
